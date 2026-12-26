@@ -1,0 +1,866 @@
+{
+  "name": "japan-government-bond-yields",
+  "title": "Japan Government Bond Yields, Daily",
+  "description": "In October 2026 Japan's 10-year bond yield reached 3.1%, its highest since 1996. As late as May 2020 it was below zero. Yields on Japanese government bonds of 1 to 40 years, every business day since 1974.",
+  "keywords": [
+    "Japan government bond yields",
+    "JGB yields",
+    "Japan 10 year bond yield",
+    "JGB yield curve",
+    "Japan 30 year bond yield",
+    "Japan 40 year bond yield",
+    "Japan interest rates history"
+  ],
+  "licenses": [
+    {
+      "name": "PDL-1.0",
+      "title": "Public Data License 1.0 (Japan)",
+      "path": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Finance, Japan: Interest Rate",
+      "path": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "yields": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "yields",
+      "path": "data/yields.csv",
+      "title": "Japanese government bond yields by maturity, daily",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Business day in Japan."
+          },
+          {
+            "name": "yield_1_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 1 year left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_2_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 2 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_3_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 3 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_4_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 4 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_5_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 5 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_6_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 6 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_7_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 7 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_8_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 8 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_9_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 9 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_10_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 10 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_15_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 15 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_20_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 20 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_25_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 25 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_30_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 30 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          },
+          {
+            "name": "yield_40_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond with 40 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ten-year",
+      "title": "Japan's 10-year bond yield hit 3.1% in October 2026, the highest since 1996",
+      "description": "Yield on 10-year Japanese government bonds, each business day. It fell from 8.1% in September 1990 to below zero in 2016, and was last below zero in May 2020. It passed 1% for good in November 2024, 2% in December 2025 and 3% in September 2026, and was 2.8% on 24 December 2026.",
+      "resources": [
+        "yields"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.yield_10_year != null && datum.yield_10_year !== ''"
+          },
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.yield_10_year)",
+            "as": "v"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 0,
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1,
+                    9
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "10-year yield, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '1990-09-28'"
+              },
+              {
+                "calculate": "'September 1990: 8.1%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 10,
+              "dy": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1,
+                    9
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2016-07-27'"
+              },
+              {
+                "calculate": "'July 2016: below zero'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dy": 20
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1,
+                    9
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%B %Y') + ': ' + format(datum.v, '.1f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": 0,
+              "dy": -26
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1,
+                    9
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "yield-curve",
+      "title": "In July 2016 a 40-year loan to Japan paid 0.1% a year. In December 2026 it paid 4.1%",
+      "description": "Yield by the number of years until the bond is repaid. On 6 July 2016 lenders accepted less than nothing on every maturity up to 15 years, and 0.07% for 40. On 24 December 2026 the 40-year yield was 4.1%, and the 30-year 4.0%. Both set records in October 2026: 4.2%.",
+      "resources": [
+        "yields"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day == datum.last || datum.day == '2016-07-06' || datum.day == '2021-12-24'"
+          },
+          {
+            "fold": [
+              "yield_1_year",
+              "yield_2_year",
+              "yield_3_year",
+              "yield_4_year",
+              "yield_5_year",
+              "yield_6_year",
+              "yield_7_year",
+              "yield_8_year",
+              "yield_9_year",
+              "yield_10_year",
+              "yield_15_year",
+              "yield_20_year",
+              "yield_25_year",
+              "yield_30_year",
+              "yield_40_year"
+            ],
+            "as": [
+              "k",
+              "raw"
+            ]
+          },
+          {
+            "filter": "datum.raw != null && datum.raw !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.raw)",
+            "as": "v"
+          },
+          {
+            "calculate": "toNumber(split(datum.k, '_')[1])",
+            "as": "m"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1,
+              "strokeDash": [
+                3,
+                3
+              ]
+            },
+            "encoding": {
+              "y": {
+                "datum": 0,
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2016-07-06'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "m",
+                  "type": "quantitative",
+                  "title": "Years"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Yield, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2021-12-24'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "m",
+                  "type": "quantitative",
+                  "title": "Years"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Yield, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "m",
+                  "type": "quantitative",
+                  "title": "Years"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Yield, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last && datum.m == 20"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%B %Y')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -10,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2021-12-24' && datum.m == 30"
+              },
+              {
+                "calculate": "'December 2021'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2016-07-06' && datum.m == 30"
+              },
+              {
+                "calculate": "'July 2016'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "dy": 18
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Years until the bond is repaid",
+                  "values": [
+                    1,
+                    5,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    41
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": -1,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
