@@ -9,7 +9,7 @@
 name: update
 on:
   schedule:
-    - cron: "23 2 * * 2-6"   # Tuesday to Saturday 02:23 UTC; the ministry posts each day at 9:30 Tokyo time on the next business day
+    - cron: "23 2 * * 1-5"   # Monday to Friday 02:23 UTC; the ministry posts each day at 9:30 Tokyo time on the next business day
   workflow_dispatch:
 permissions:
   contents: write

@@ -17,7 +17,7 @@ One line: Yields on Japanese government bonds of 1 to 40 years, every business d
 
 Post (own channels):
 - In May 2020 Japan's 10-year bond yield was below zero. In October 2026 it reached 3.1%, the highest since 1996. Every business day, 1 to 40 years, since 1974: https://datahub.io/core/japan-government-bond-yields
-- In July 2016 a 40-year loan to Japan paid less than 0.1% a year. Now it pays about 4%: https://datahub.io/core/japan-government-bond-yields
+- In July 2016 a 40-year loan to Japan paid less than 0.1% a year. In December 2026 it paid about 4%: https://datahub.io/core/japan-government-bond-yields
 
 Credit: Ministry of Finance, Japan.
 

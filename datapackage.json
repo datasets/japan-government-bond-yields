@@ -60,47 +60,47 @@
           {
             "name": "yield_1_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 1 year left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 1 year left to run, at the 3pm close. Blank from 22 May 1978 to 21 August 1980."
           },
           {
             "name": "yield_2_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 2 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 2 years left to run, at the 3pm close. Blank from 22 May 1978 to 21 August 1979."
           },
           {
             "name": "yield_3_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 3 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 3 years left to run, at the 3pm close. Blank from 22 May 1978 to 21 August 1978."
           },
           {
             "name": "yield_4_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 4 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 4 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_5_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 5 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 5 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_6_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 6 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 6 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_7_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 7 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 7 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_8_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 8 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 8 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_9_year",
             "type": "number",
-            "description": "Yield in percent a year on a government bond with 9 years left to run, at the 3pm close. Blank before the ministry began to publish it."
+            "description": "Yield in percent a year on a government bond with 9 years left to run, at the 3pm close. No gaps."
           },
           {
             "name": "yield_10_year",
@@ -140,7 +140,7 @@
     {
       "name": "ten-year",
       "title": "Japan's 10-year bond yield hit 3.1% in October 2026, the highest since 1996",
-      "description": "Yield on 10-year Japanese government bonds, each business day. It fell from 8.1% in September 1990 to below zero in 2016, and was last below zero in May 2020. It passed 1% for good in November 2024, 2% in December 2025 and 3% in September 2026, and was 2.8% on 24 December 2026.",
+      "description": "Yield on 10-year Japanese government bonds, each business day. It fell from 8.1% in September 1990 to below zero in 2016, and was last below zero in May 2020. It was last below 1% on 6 November 2024, passed 2% in December 2025 and 3% in September 2026, and was 2.8% on 24 December 2026.",
       "resources": [
         "yields"
       ],
