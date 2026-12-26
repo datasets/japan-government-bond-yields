@@ -20,11 +20,11 @@ A bond's yield is what a buyer earns a year by paying today's price and holding 
 - **They are estimates for round maturities.** The ministry works out what a bond with exactly 10 years left would yield, from the 3pm prices of the bonds that exist. Figures from traders can differ by a few hundredths of a percentage point, and a peak within the day can be higher.
 - **Not every maturity goes back to 1974.** The 10-year starts in 1986, the 30-year in 1999 and the 40-year in 2007. The one-year has a gap from May 1978 to August 1980.
 - **Yields don't take account of inflation.** Eight per cent in 1990 and 3% now are not directly comparable as a cost.
-- **Saturdays count in the early years**, when Japan's markets opened then.
+- **Some Saturdays are in the early years**, up to January 1989.
 
 ## Source and licence
 
-Ministry of Finance, Japan, [Interest Rate](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm), retrieved 26 December 2026, under Japan's [Public Data License 1.0](https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0): free to use, commercially too, if you name the source and say what you changed. We joined the ministry's two files and rewrote the dates; the yields are untouched.
+Ministry of Finance, Japan, [Interest Rate](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm), retrieved 26 December 2026, under Japan's [Public Data License 1.0](https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0): free to use, commercially too, if you name the source and say what you changed. That licence allows use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which is how we publish this. We joined the ministry's two files and rewrote the dates; the yields are untouched.
 
 ## Upkeep
 
